@@ -3,6 +3,15 @@
   --card: #121213;
   --muted: #9aa0a6;
   --accent: #d61b16;
+  --text: #e9ecef;
+}
+
+.light-mode {
+  --bg: #f9f9f9;
+  --card: #ffffff;
+  --muted: #4b5563;
+  --accent: #d61b16;
+  --text: #111111;
 }
 
 body, html, #root {
@@ -10,8 +19,10 @@ body, html, #root {
   margin: 0;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   background: var(--bg);
-  color: #e9ecef;
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
 }
+
 
 a { text-decoration: none; color: inherit; }
 img { display: block; max-width: 100%; }
@@ -43,6 +54,14 @@ img { display: block; max-width: 100%; }
   width: 160px;
   height: 160px;
   object-fit: contain;
+}
+
+.product-card img {
+  display: block;
+  margin: 0 auto; /* ✅ Centers the image horizontally */
+  width: 150px;   /* Adjust as needed */
+  height: 150px;  /* Keep uniform sizing */
+  object-fit: contain; /* Makes sure the image scales properly */
 }
 
 .hero-section {
@@ -222,3 +241,158 @@ img { display: block; max-width: 100%; }
   .featured-carousel-track .fp-card { flex: 0 0 100%; max-width: 100%; }
   .hero-section .hero-title { font-size: 24px; }
 }
+
+/* 🌞 Light Mode Theme */
+.light-mode {
+  --bg: #f9f9f9;
+  --card: #ffffff;
+  --muted: #4b5563;
+  --accent: #d61b16;
+  --text: #111111; /* ✅ black text */
+}
+
+/* Apply to entire page */
+.light-mode body,
+.light-mode html,
+.light-mode #root {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Ensure cards & navbar text are dark */
+.light-mode .tech-shop-navbar {
+  background: #ffffff;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.light-mode .navbar-brand,
+.light-mode .nav-link,
+.light-mode .form-control,
+.light-mode .user-btn,
+.light-mode .cart-btn {
+  color: var(--text) !important;
+}
+
+.light-mode .form-control {
+  background-color: #fff;
+  color: #111;
+  border: 1px solid #ddd;
+}
+
+.light-mode .dark-card {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Buttons & hover tweaks */
+.theme-btn {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.theme-btn:hover {
+  opacity: 0.9;
+}
+
+
+/* 🌙 Dark Mode Carousel Text */
+.hero-section {
+  background: var(--bg);
+  color: #fff;
+}
+
+/* 🌞 Light Mode Carousel Text */
+.light-mode .hero-section {
+  background: var(--bg);
+  color: #111;
+}
+
+/* Optional – Carousel Caption Shadow for visibility */
+.hero-title, .hero-tagline {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* In Light Mode, remove text shadow */
+.light-mode .hero-title,
+.light-mode .hero-tagline {
+  text-shadow: none;
+}
+
+/* Buttons */
+.red-accent-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+}
+
+
+/* 🌙 Dark Mode */
+.specs-black {
+  background-color: #0f0f10;       /* Dark background */
+  color: #f1f1f1;                  /* Light text */
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Table cells */
+.specs-black td {
+  color: #f1f1f1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Muted text (labels) */
+.specs-black .text-muted {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* 🌞 Light Mode (when parent has class .light-mode) */
+.light-mode .specs-black {
+  background-color: #ffffff;
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.light-mode .specs-black td {
+  color: #111;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.light-mode .specs-black .text-muted {
+  color: #555 !important;
+}
+/* 🌙 Default (Dark Mode) */
+.hero-section {
+  background-color: var(--bg);
+  color:#fff; /* White text for dark mode */
+}
+
+/* 🌞 Light Mode */
+.light-mode .hero-section {
+  background-color: #fff;
+  color: #000; /* Black text for light mode */
+}
+
+/* Ensure all heading and paragraph colors also switch */
+.light-mode .hero-section h1,
+.light-mode .hero-section h5,
+.light-mode .hero-section p,
+.light-mode .hero-section h3 {
+  color: #000 !important;
+}
+
+.hero-section h1,
+.hero-section h5,
+.hero-section p,
+.hero-section h3 {
+  transition: color 0.3s ease; /* smooth switch between modes */
+}
+

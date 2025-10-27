@@ -84,10 +84,10 @@ export default function ProductDetail() {
 
             <div className="tab-content">
               <div id="specs" className="tab-pane fade show active p-3">
-                <div className="specs-black p-3">
+                <div className="specs-black p-3 ">
                   <table className="table table-borderless text-white mb-0">
                     <tbody>
-                      <tr><td className="text-muted">Brand</td><td>{product.brand}</td></tr>
+                      <tr><td className="text-muted ">Brand</td><td>{product.brand}</td></tr>
                       <tr><td className="text-muted">Model</td><td>{product.title}</td></tr>
                       <tr><td className="text-muted">Generic Name</td><td>Headphones</td></tr>
                       <tr><td className="text-muted">Headphone Type</td><td>{product.type}</td></tr>
